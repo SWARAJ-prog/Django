@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Employee{% endblock %}
+
+{% block content %}
+<div class="container py-4" data-aos="fade-up" style="margin-top: 90px;">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-warning text-dark rounded-top-4">
+          <h4 class="mb-0"><i class="bi bi-pencil-square"></i> Edit Employee Details</h4>
+        </div>
+
+        <div class="card-body">
+          <form method="POST" id="editForm">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Employee ID</label>
+              <input type="text" name="EmpID" value="{{ employee.EmpID }}" class="form-control form-control-lg" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Full Name</label>
+              <input type="text" name="name" value="{{ employee.name }}" class="form-control form-control-lg" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email Address</label>
+              <input type="email" name="EmpEmail" value="{{ employee.EmpEmail }}" class="form-control form-control-lg" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Phone Number</label>
+              <input type="text" name="EmpPhone" value="{{ employee.EmpPhone }}" class="form-control form-control-lg" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Designation</label>
+              <input type="text" name="designation" value="{{ employee.designation }}" class="form-control form-control-lg" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Department</label>
+              <select name="department" class="form-select form-select-lg" required>
+                <option value="">Select Department</option>
+                <option value="HR" {% if employee.department == "HR" %}selected{% endif %}>HR</option>
+                <option value="Finance" {% if employee.department == "Finance" %}selected{% endif %}>Finance</option>
+                <option value="IT" {% if employee.department == "IT" %}selected{% endif %}>IT</option>
+                <option value="Operations" {% if employee.department == "Operations" %}selected{% endif %}>Operations</option>
+                <option value="Marketing" {% if employee.department == "Marketing" %}selected{% endif %}>Marketing</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Address</label>
+              <textarea name="EmpAddress" class="form-control form-control-lg" rows="3">{{ employee.EmpAddress }}</textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Salary</label>
+              <input type="number" name="salary" value="{{ employee.salary }}" class="form-control form-control-lg" required>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <button type="submit" class="btn btn-warning btn-lg px-4 shadow-sm text-dark">
+                <i class="bi bi-save"></i> Update
+              </button>
+              <a href="{% url 'view_employee' %}" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-left"></i> Back
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SweetAlert Script -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  document.getElementById('editForm').addEventListener('submit', function(e){
+    e.preventDefault(); // prevent immediate form submit
+
+    Swal.fire({
+      title: 'Employee Updated!',
+      text: 'Details have been successfully saved.',
+      icon: 'success',
+      timer: 2000,
+      showConfirmButton: false,
+      position: 'center', // default center position
+      didOpen: (popup) => {
+        // 👇 moves alert slightly downward
+        popup.style.marginTop = '80px';
+      }
+    });
+
+    // Submit form after showing the alert
+    setTimeout(() => this.submit(), 2000);
+  });
+</script>
+<style>
+  /* Add this CSS anywhere (bottom of file is fine) */
+  .swal2-top-offset {
+    margin-top: 80px !important; /* 👈 Adjust based on navbar height */
+  }
+</style>
+{% endblock %}

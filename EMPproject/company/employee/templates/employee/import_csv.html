@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Import Employee Data{% endblock %}
+
+{% block content %}
+<div class="container mt-5" data-aos="fade-up" style="max-width:600px">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-4">
+      <h3 class="text-center mb-4 fw-bold">📤 Import Employee Data</h3>
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Select CSV File</label>
+          <input type="file" name="file" accept=".csv"
+                 class="form-control form-control-lg" required>
+          <div class="form-text">
+            CSV must include headers: <code>name, email, department, salary, phone</code>
+          </div>
+        </div>
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-success btn-lg shadow-sm">
+            <i class="bi bi-upload"></i> Upload & Import
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

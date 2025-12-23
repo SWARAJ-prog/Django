@@ -1,0 +1,9 @@
+s<h2>Available Courses</h2>
+<ul>
+  {% for course in courses %}
+    <li><b>{{ course.name }}</b> - {{ course.description }}</li>
+  {% endfor %}
+</ul>
+<a href="/enroll/">Enroll a Student</a> |
+<a href="/students/">View Enrolled Students</a>
+

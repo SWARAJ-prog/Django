@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-gradient text-white text-center" style="background: linear-gradient(45deg, #007bff, #6610f2);">
+      <h3 class="mb-0">Add New Employee 👨‍💼</h3>
+    </div>
+{% if error_details %}
+<div class="alert alert-danger mt-4">
+  <strong>⚠️ Full Error Traceback:</strong>
+  <pre style="white-space: pre-wrap; font-size: 0.9em; background: #f8f9fa; border-radius: 8px; padding: 10px;">{{ error_details }}</pre>
+</div>
+{% endif %}
+
+    <div class="card-body p-4">
+      <form method="POST" class="needs-validation" novalidate>
+        {% csrf_token %}
+        
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Employee ID</label>
+            <input type="text" name="EmpID" class="form-control" placeholder="Enter Employee ID" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" class="form-control" placeholder="Enter Full Name" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" name="EmpEmail" class="form-control" placeholder="Enter Email Address" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Phone</label>
+            <input type="text" name="EmpPhone" class="form-control" placeholder="Enter Phone Number" required>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Address</label>
+            <textarea name="EmpAddress" class="form-control" rows="2" placeholder="Enter Employee Address" required></textarea>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Designation</label>
+            <input type="text" name="designation" class="form-control" placeholder="e.g., Software Engineer" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Department</label>
+            <input type="text" name="department" class="form-control" placeholder="e.g., IT Department" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Salary</label>
+            <input type="number" step="0.01" name="salary" class="form-control" placeholder="Enter Salary" required>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-primary px-4 py-2 rounded-3">
+            <i class="bi bi-person-plus-fill"></i> Add Employee
+          </button>
+          <a href="{% url 'view_employee' %}" class="btn btn-outline-secondary px-4 py-2 rounded-3 ms-2">
+            <i class="bi bi-arrow-left"></i> Back
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  })();
+</script>
+
+{% endblock %}

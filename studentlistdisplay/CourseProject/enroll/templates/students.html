@@ -1,0 +1,15 @@
+<h2>Enrolled Students</h2>
+<ul>
+  {% for student in students %}
+    <li>
+      <b>{{ student.name }}</b> ({{ student.email }})<br>
+      Courses:
+      <ul>
+        {% for course in student.enrolled_courses.all %}
+          <li>{{ course.name }}</li>
+        {% endfor %}
+      </ul>
+    </li>
+  {% endfor %}
+</ul>
+<a href="/">Back to Courses</a>
